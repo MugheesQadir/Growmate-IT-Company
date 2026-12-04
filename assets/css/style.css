@@ -2325,36 +2325,151 @@ p {
         opacity: 1;
         transform: none;
     }
+}
 
-    /* ---------- 29. MOBILE FIXES (from site test) ---------- */
 
-    /* Big gaps (g-5) made rows wider than the phone screen */
-    @media (max-width: 575.98px) {
-        .row.g-5 {
-            --bs-gutter-x: 1.5rem;
-            --bs-gutter-y: 2rem;
-        }
+/* ---------- 29. MOBILE FIXES ---------- */
+
+/* Big gaps (g-5) made rows wider than the phone screen */
+@media (max-width: 575.98px) {
+    .row.g-5 {
+        --bs-gutter-x: 1.5rem;
+        --bs-gutter-y: 2rem;
     }
+}
 
-    /* Long email address in the footer can now wrap */
-    .site-footer li,
-    .contact-card a {
-        overflow-wrap: anywhere;
-    }
+/* Long email addresses can wrap */
+.site-footer li,
+.contact-card a {
+    overflow-wrap: anywhere;
+}
 
-    /* ---------- 29. MOBILE FIXES (from site test) ---------- */
 
-    /* Big gaps (g-5) made rows wider than the phone screen */
-    @media (max-width: 575.98px) {
-        .row.g-5 {
-            --bs-gutter-x: 1.5rem;
-            --bs-gutter-y: 2rem;
-        }
-    }
+/* ---------- 30. PROJECT SHOWCASE ---------- */
 
-    /* Long email address in the footer can now wrap */
-    .site-footer li,
-    .contact-card a {
-        overflow-wrap: anywhere;
-    }
+/* Browser window frame around website screenshots */
+.browser-frame {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+.browser-frame .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #f1f5f6;
+    border-bottom: 1px solid var(--line);
+}
+.browser-frame .browser-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d3dde0;
+}
+.browser-frame .browser-bar span:nth-child(1) { background: #ff6b6b; }
+.browser-frame .browser-bar span:nth-child(2) { background: #ffc857; }
+.browser-frame .browser-bar span:nth-child(3) { background: #3ccf91; }
+.browser-frame .browser-bar em {
+    flex: 1;
+    margin-left: 10px;
+    max-width: 320px;
+    font-style: normal;
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 3px 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.browser-frame img { width: 100%; display: block; }
+.bg-navy .browser-frame { border-color: rgba(255, 255, 255, 0.1); }
+
+/* Phone frame around mobile screenshots */
+.phone-frame {
+    max-width: 260px;
+    margin: 0 auto;
+    padding: 10px;
+    background: #22222a;
+    border-radius: 34px;
+    box-shadow: var(--shadow-lg);
+}
+.phone-frame img {
+    width: 100%;
+    display: block;
+    border-radius: 26px;
+}
+
+/* Featured project (home page) */
+.showcase-stage { position: relative; padding: 0 0 40px 0; }
+.showcase-stage .phone-frame {
+    position: absolute;
+    right: -10px;
+    bottom: 0;
+    width: 150px;
+    padding: 6px;
+    border-radius: 22px;
+}
+.showcase-stage .phone-frame img { border-radius: 17px; }
+.feature-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+.feature-pills span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e4eaec;
+}
+.feature-pills i { color: var(--teal); }
+
+/* Project cards: screenshot fills a browser-style top bar */
+.project-thumb.framed {
+    position: relative;
+    padding-top: 26px;
+    background: #f1f5f6;
+}
+.project-thumb.framed::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 14px;
+    width: 46px;
+    height: 9px;
+    background:
+        radial-gradient(circle at 4.5px 4.5px, #ff6b6b 4.5px, transparent 5px),
+        radial-gradient(circle at 20.5px 4.5px, #ffc857 4.5px, transparent 5px),
+        radial-gradient(circle at 36.5px 4.5px, #3ccf91 4.5px, transparent 5px);
+}
+.project-thumb.framed img { object-position: top center; }
+
+/* Bigger padding for the featured (full-width) project card */
+.project-body-lg { padding: 40px; height: 100%; justify-content: center; }
+.project-thumb.framed.fill { height: 100%; aspect-ratio: auto; min-height: 320px; }
+@media (max-width: 991.98px) { .project-body-lg { padding: 26px; } }
+
+/* Hide "View Live" buttons until a link is set in main.js */
+[data-live-link].is-hidden-link { display: none !important; }
+
+/* Client quote block in case studies */
+.quote-block {
+    position: relative;
+    background: var(--soft);
+    border-left: 4px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+}
+.quote-block p { font-size: 1.12rem; color: var(--ink); font-style: italic; }
+
+@media (max-width: 575.98px) {
+    .showcase-stage .phone-frame { width: 110px; right: 0; }
+    .browser-frame .browser-bar em { display: none; }
 }

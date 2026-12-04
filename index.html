@@ -9,7 +9,7 @@
         content="Growmate IT Company builds professional business websites from £99 with domain, hosting and business email included. Also mobile apps, booking systems and Meta ads.">
     <meta name="theme-color" content="#1b1b1f">
 
-    <!-- When you have a domain, add: <link rel="canonical" href="https://yourdomain.co.uk/"> -->
+    <!-- When you have a domain, add: <link rel="canonical" href="https://www.growmate.co.uk//"> -->
 
     <!-- Social sharing (Facebook, WhatsApp, LinkedIn) -->
     <meta property="og:type" content="website">
@@ -292,72 +292,81 @@
         </section>
 
 
-        <!-- ========== 5. FEATURED PROJECTS ==========
-             Add a real screenshot for each project in assets/images/projects/
-             (1600 x 1000 px, WebP). -->
+        <!-- ========== 5. FEATURED PROJECT + RECENT WORK ========== -->
+        <section class="section bg-navy">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-5 reveal">
+                        <span class="eyebrow">Featured Project</span>
+                        <h2 class="section-title">Nexura <span>Interiors</span></h2>
+                        <p>A complete online store for a UK supplier of wall panels and decorative interior materials, with PayPal checkout and an admin dashboard for sales, profit and stock.</p>
+                        <div class="feature-pills">
+                            <span><i class="fas fa-store"></i> Online store</span>
+                            <span><i class="fab fa-paypal"></i> PayPal checkout</span>
+                            <span><i class="fas fa-chart-pie"></i> Sales dashboard</span>
+                            <span><i class="fas fa-boxes-stacked"></i> Stock alerts</span>
+                            <span><i class="fab fa-microsoft"></i> .NET &amp; Azure</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="project-nexura-interior.html" class="btn btn-brand">Read the Case Study</a>
+                            <!-- Shows by itself when you add the link in assets/js/main.js (liveLinks.nexura) -->
+                            <a href="#" data-live-link="nexura" class="btn btn-outline-light-brand is-hidden-link">View Live <i class="fas fa-arrow-up-right-from-square ms-1"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-7 reveal d2">
+                        <div class="showcase-stage">
+                            <div class="browser-frame">
+                                <div class="browser-bar"><span></span><span></span><span></span><em>Nexura Interiors – Online Store</em></div>
+                                <img src="assets/images/projects/nexura-interior.webp" alt="Nexura Interiors online store home page" loading="lazy" width="1920" height="1200">
+                            </div>
+                            <div class="phone-frame">
+                                <img src="assets/images/projects/nexura-interior-mobile.webp" alt="Nexura Interiors store on a mobile phone" loading="lazy" width="1080" height="2403">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="section">
             <div class="container">
                 <div class="row align-items-end mb-5 g-3">
                     <div class="col-lg-8">
-                        <span class="eyebrow">Our Work</span>
+                        <span class="eyebrow">More Work</span>
                         <h2 class="section-title mb-0">Recent <span>projects</span></h2>
                     </div>
                     <div class="col-lg-4 text-lg-end">
-                        <a href="projects.html" class="link-arrow">View all projects <i
-                                class="fas fa-arrow-right"></i></a>
+                        <a href="projects.html" class="link-arrow">View all projects <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
 
                 <div class="row g-4">
-                    <div class="col-md-6 col-lg-4 reveal">
+                    <div class="col-md-6 reveal">
                         <article class="project-card">
-                            <div class="project-thumb">
-                                <img src="assets/images/projects/nexura-interior.webp"
-                                    alt="Nexura Interior website on desktop" loading="lazy" width="1600" height="1000">
+                            <div class="project-thumb framed">
+                                <img src="assets/images/projects/al-nasr-school.webp" alt="Al Nasr School System website" loading="lazy" width="1920" height="1200">
                             </div>
                             <div class="project-body">
-                                <div><span class="tag">Website</span><span class="tag">Admin Dashboard</span></div>
-                                <h3>Nexura Interior</h3>
-                                <p>A business website for an interior design company, with an admin dashboard for sales,
-                                    revenue and records.</p>
-                                <div class="project-actions">
-                                    <a href="project-nexura-interior.html" class="btn btn-brand btn-sm">Case Study</a>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-md-6 col-lg-4 reveal d1">
-                        <article class="project-card">
-                            <div class="project-thumb">
-                                <img src="assets/images/projects/al-nasr-school.webp"
-                                    alt="Al Nasr School System website on desktop" loading="lazy" width="1600"
-                                    height="1000">
-                            </div>
-                            <div class="project-body">
-                                <div><span class="tag">Website</span><span class="tag">Education</span></div>
+                                <div><span class="tag">School Website</span><span class="tag">Admissions</span></div>
                                 <h3>Al Nasr School System</h3>
-                                <p>A school website that shows classes, admissions and contact details clearly for
-                                    parents.</p>
+                                <p>A warm, welcoming school website for Pre-School to 8th Class, with admissions, fees, academics and a photo gallery.</p>
                                 <div class="project-actions">
                                     <a href="project-al-nasr-school.html" class="btn btn-brand btn-sm">Case Study</a>
+                                    <a href="#" data-live-link="alnasr" class="btn btn-outline-brand btn-sm is-hidden-link">View Live <i class="fas fa-arrow-up-right-from-square ms-1"></i></a>
                                 </div>
                             </div>
                         </article>
                     </div>
 
-                    <div class="col-md-6 col-lg-4 reveal d2">
+                    <div class="col-md-6 reveal d1">
                         <article class="project-card">
-                            <div class="project-thumb">
-                                <img src="assets/images/projects/growmate.webp"
-                                    alt="Growmate IT Company website on desktop" loading="lazy" width="1600"
-                                    height="1000">
+                            <div class="project-thumb framed">
+                                <img src="assets/images/projects/growmate.webp" alt="Growmate IT Company website" loading="lazy" width="1920" height="1200">
                             </div>
                             <div class="project-body">
-                                <div><span class="tag">Website</span><span class="tag dark">Our own site</span></div>
+                                <div><span class="tag">Business Website</span><span class="tag dark">Our own site</span></div>
                                 <h3>Growmate IT Company</h3>
-                                <p>Our own multi-page business website: services, projects, careers and an email contact
-                                    form.</p>
+                                <p>Our own 25-page business website, with service pages, case studies, careers and an email contact form with auto-reply.</p>
                                 <div class="project-actions">
                                     <a href="project-growmate.html" class="btn btn-brand btn-sm">Case Study</a>
                                 </div>
@@ -367,7 +376,6 @@
                 </div>
             </div>
         </section>
-
 
         <!-- ========== 6. REVIEWS ==========
              HIDDEN for now (class "d-none").

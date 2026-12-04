@@ -12,6 +12,7 @@
    7.  Project filter
    8.  Cookie banner
    9.  Footer year
+   8b. Live project links
    10. Pre-select service on the contact form
    11. Contact form (EmailJS)
    ========================================================= */
@@ -25,7 +26,16 @@ const GROWMATE_CONFIG = {
     emailjsTemplateId: 'PASTE_TEMPLATE_ID_HERE',
     thankYouPage: 'thank-you.html',
     phone: '07913 174310',
-    email: 'growmate35@gmail.com'
+    email: 'growmate35@gmail.com',
+
+    /* LIVE PROJECT LINKS
+       Paste each project's live website address here.
+       Every "View Live" button for that project then appears by itself.
+       Leave a link empty ('') to keep its buttons hidden. */
+    liveLinks: {
+        nexura: '',      // e.g. 'https://www.nexurainteriors.co.uk'
+        alnasr: ''       // e.g. 'https://www.alnasrschool.com'
+    }
 };
 
 
@@ -197,6 +207,21 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+
+
+    /* ---------- 8b. LIVE PROJECT LINKS ----------
+       Buttons look like: <a data-live-link="nexura" ...>View Live</a> */
+    document.querySelectorAll('[data-live-link]').forEach(function (button) {
+        const url = GROWMATE_CONFIG.liveLinks[button.getAttribute('data-live-link')];
+        if (url) {
+            button.setAttribute('href', url);
+            button.setAttribute('target', '_blank');
+            button.setAttribute('rel', 'noopener');
+            button.classList.remove('is-hidden-link');
+        } else {
+            button.classList.add('is-hidden-link');
+        }
+    });
 
 
     /* ---------- 9. FOOTER YEAR ---------- */

@@ -4,4 +4,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.yourdomain.co.uk/sitemap.xml
+Sitemap: https://www.growmate.co.uk//sitemap.xml

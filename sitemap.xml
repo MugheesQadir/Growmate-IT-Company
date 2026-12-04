@@ -6,38 +6,36 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
     <!-- Main pages -->
-    <url><loc>https://www.yourdomain.co.uk/</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/services.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/pricing.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/projects.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/reviews.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/about.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/careers.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/contact.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//</loc><lastmod>2026-12-04</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//services.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//pricing.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//projects.html</loc><lastmod>2026-12-04</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//reviews.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//about.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//careers.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//contact.html</loc><lastmod>2026-12-03</lastmod></url>
 
     <!-- Service pages -->
-    <url><loc>https://www.yourdomain.co.uk/service-websites.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/service-apps.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/service-systems.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/service-booking.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/service-ads.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//service-websites.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//service-apps.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//service-systems.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//service-booking.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//service-ads.html</loc><lastmod>2026-12-03</lastmod></url>
 
     <!-- Case studies (add the others when you create them) -->
-    <url><loc>https://www.yourdomain.co.uk/project-nexura-interior.html</loc><lastmod>2026-12-03</lastmod></url>
-    <!--
-    <url><loc>https://www.yourdomain.co.uk/project-al-nasr-school.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/project-growmate.html</loc><lastmod>2026-12-03</lastmod></url>
-    -->
+    <url><loc>https://www.growmate.co.uk//project-nexura-interior.html</loc><lastmod>2026-12-04</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//project-al-nasr-school.html</loc><lastmod>2026-12-04</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//project-growmate.html</loc><lastmod>2026-12-04</lastmod></url>
 
     <!-- Help pages -->
-    <url><loc>https://www.yourdomain.co.uk/industries.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/process.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/faq.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//industries.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//process.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//faq.html</loc><lastmod>2026-12-03</lastmod></url>
 
     <!-- Legal pages -->
-    <url><loc>https://www.yourdomain.co.uk/privacy.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/terms.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/cookies.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.yourdomain.co.uk/accessibility.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//privacy.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//terms.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//cookies.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk//accessibility.html</loc><lastmod>2026-12-03</lastmod></url>
 
 </urlset>
