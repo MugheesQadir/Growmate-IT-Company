@@ -1,0 +1,4 @@
+# Do not upload these
+.vscode/
+Thumbs.db
+desktop.ini

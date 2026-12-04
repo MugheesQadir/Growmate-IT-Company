@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Growmate IT Company - sitemap.xml
+     Lists every page Google should show in search.
+     NOT listed on purpose: thank-you.html and 404.html (they are "noindex").
+     When you add a new page, copy one <url> block and change the page name. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- Main pages -->
+    <url><loc>https://www.yourdomain.co.uk/</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/services.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/pricing.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/projects.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/reviews.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/about.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/careers.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/contact.html</loc><lastmod>2026-12-03</lastmod></url>
+
+    <!-- Service pages -->
+    <url><loc>https://www.yourdomain.co.uk/service-websites.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/service-apps.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/service-systems.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/service-booking.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/service-ads.html</loc><lastmod>2026-12-03</lastmod></url>
+
+    <!-- Case studies (add the others when you create them) -->
+    <url><loc>https://www.yourdomain.co.uk/project-nexura-interior.html</loc><lastmod>2026-12-03</lastmod></url>
+    <!--
+    <url><loc>https://www.yourdomain.co.uk/project-al-nasr-school.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/project-growmate.html</loc><lastmod>2026-12-03</lastmod></url>
+    -->
+
+    <!-- Help pages -->
+    <url><loc>https://www.yourdomain.co.uk/industries.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/process.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/faq.html</loc><lastmod>2026-12-03</lastmod></url>
+
+    <!-- Legal pages -->
+    <url><loc>https://www.yourdomain.co.uk/privacy.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/terms.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/cookies.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.yourdomain.co.uk/accessibility.html</loc><lastmod>2026-12-03</lastmod></url>
+
+</urlset>

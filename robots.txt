@@ -1,0 +1,7 @@
+# Growmate IT Company - robots.txt
+# All search engines may visit every page.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.yourdomain.co.uk/sitemap.xml
