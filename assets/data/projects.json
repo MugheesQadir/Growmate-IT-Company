@@ -1,0 +1,124 @@
+[
+    {
+        "id": "nexura",
+        "name": "Nexura Interiors",
+        "featured": true,
+        "type": "Online Store",
+        "link": "https://www.nexurainteriors.co.uk",
+        "client": "Nexura Interiors",
+        "industry": "Building & Interior Materials",
+        "location": "United Kingdom",
+        "year": "2026",
+        "image": "assets/images/projects/nexura-interior.webp",
+        "mobileImage": "assets/images/projects/nexura-interior-mobile.webp",
+        "screenshots": [
+            "assets/images/projects/nexura-interior-dashboard.webp"
+        ],
+        "shortText": "A full-stack e-commerce platform for a UK supplier of premium wall panels, with PayPal, card and Apple Pay checkout and a real-time admin dashboard.",
+        "about": "Nexura Interiors is a UK-based online store for premium wall panels and interior materials. We designed, built and deployed the complete platform end to end: backend, frontend, database, cloud hosting and automatic deployments.",
+        "challenge": "Nexura needed a real online shop that takes payments safely, handles every order from checkout to refund, and gives the owner a live view of sales, profit and stock.",
+        "results": [
+            { "value": "95", "label": "Performance (mobile/desktop)" },
+            { "value": "98", "label": "Accessibility" },
+            { "value": "100", "label": "SEO & Best Practices" },
+            { "value": "~83%", "label": "Lighter pages" }
+        ],
+        "features": [
+            "Product catalogue with categories, search, filters and sorting",
+            "Image galleries, bulk pricing tiers and stock tracking",
+            "Basket, guest checkout, coupons and multiple delivery options",
+            "Secure payments via PayPal, card and Apple Pay",
+            "Order tracking, cancellations, returns and automated refunds",
+            "Wishlist that works for guests and merges into the account on sign-in",
+            "Verified-purchase reviews, Helpful votes and public store replies",
+            "Back-in-stock alerts, abandoned-basket reminders and newsletter",
+            "Google sign-in, email verification and password reset",
+            "WhatsApp chat and a contact form with branded email notifications"
+        ],
+        "adminFeatures": [
+            "Sales dashboard with revenue, refunds, profit/loss, trends and top products",
+            "Real-time order updates with SignalR, no page refresh needed",
+            "Product and category management with automatic WebP images and thumbnails",
+            "Low-stock alerts, coupon management and review moderation",
+            "Customer management with account blocking"
+        ],
+        "qualityFeatures": [
+            "Short-lived JWT access tokens with rotating refresh tokens in httpOnly cookies",
+            "Refresh-token reuse detection and inactivity-based session timeout",
+            "Rate limiting, strict CORS, security headers and server-side validation",
+            "Instant session revocation for blocked accounts and after password resets",
+            "Server-side pagination, batched API calls, query optimisation and caching",
+            "Fully responsive, tested on screens as small as 240px"
+        ],
+        "technologies": [
+            "ASP.NET Core Web API (.NET 10)",
+            "Entity Framework Core",
+            "SQL Server",
+            "React",
+            "Vite",
+            "Tailwind CSS",
+            "Azure App Service",
+            "Azure SQL",
+            "Azure Static Web Apps",
+            "GitHub Actions CI/CD",
+            "SignalR",
+            "Serilog",
+            "PayPal"
+        ]
+    },
+    {
+        "id": "alnasr",
+        "name": "Al Nasr School System",
+        "featured": true,
+        "type": "Web App",
+        "link": "",
+        "client": "Al Nasr School System",
+        "industry": "Education",
+        "location": "Pakistan",
+        "year": "2026",
+        "image": "assets/images/projects/al-nasr-school.webp",
+        "mobileImage": "",
+        "screenshots": [],
+        "shortText": "A school website and complete school management system for Pre-School to Class 8: online admissions, attendance, fees, exams and parent communication.",
+        "about": "Al Nasr School System teaches children from Pre-School to Class 8. We built the school's public website and a complete school management system behind it, so admissions, records, fees and parent communication all happen in one secure place.",
+        "challenge": "The school needed one secure system for its daily work, connected to its website, with separate access for admins, teachers, parents and students.",
+        "results": [
+            { "value": "90", "label": "Performance (mobile/desktop)" },
+            { "value": "94", "label": "Accessibility" },
+            { "value": "99", "label": "SEO & Best Practices" },
+            { "value": "~73%", "label": "Lighter pages" }
+        ],
+        "features": [
+            "School website: Home, About, Academics, Admissions, Fees, Gallery and Contact",
+            "Online admissions connected to the school website",
+            "Student and teacher management",
+            "Daily attendance",
+            "Fee vouchers and payments",
+            "Exams, marks and report cards",
+            "Announcements and parent communication"
+        ],
+        "adminFeatures": [
+            "Role-based access for Admin, Teacher, Parent and Student",
+            "JWT authentication",
+            "Server-side validation with FluentValidation"
+        ],
+        "qualityFeatures": [
+            "Clean Architecture: Api, Application, Domain and Infrastructure layers",
+            "API documentation with Swagger",
+            "Structured logging with Serilog"
+        ],
+        "technologies": [
+            "ASP.NET Core 8 Web API",
+            "Entity Framework Core",
+            "SQL Server",
+            "JWT",
+            "Clean Architecture",
+            "Swagger",
+            "Serilog",
+            "FluentValidation",
+            "HTML",
+            "CSS",
+            "JavaScript"
+        ]
+    }
+]

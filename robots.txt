@@ -3,5 +3,6 @@
 
 User-agent: *
 Allow: /
+Disallow: /editor.html
 
 Sitemap: https://www.growmate.co.uk/sitemap.xml

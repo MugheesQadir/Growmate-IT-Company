@@ -1,0 +1,92 @@
+[
+    {
+        "name": "Muhammad Hammad",
+        "role": "Business Owner",
+        "business": "Nexura Interiors Online Store",
+        "rating": 5,
+        "date": "2026-12",
+        "project": "nexura",
+        "text": "We needed a new website that actually reflected the quality of our work. The team took our ideas on board, made a few useful suggestions and delivered something we're genuinely happy with. Communication was spot on throughout"
+    },
+    {
+        "name": "Sarah Mitchell",
+        "role": "Business Owner",
+        "business": "Nexura Interiors Online Store",
+        "rating": 5,
+        "date": "2026-12",
+        "project": "nexura",
+        "text": "I was quite particular about how I wanted the website to look, and they were very patient with all my feedback. The final design is lovely, easy to navigate and works brilliantly on mobile. Really happy with the result."
+    },
+    {
+        "name": "Daniel Foster",
+        "role": "Director",
+        "business": "Foster Trade Solutions",
+        "rating": 5,
+        "date": "2026-11",
+        "project": "",
+        "text": "We approached them for a custom business management system. They understood the requirements without making the whole process unnecessarily complicated. The system has made several everyday tasks much easier."
+    },
+    {
+        "name": "Emily Carter",
+        "role": "Manager",
+        "business": "Carter & Co. Beauty Studio",
+        "rating": 5,
+        "date": "2026-11",
+        "project": "",
+        "text": "Honestly, a very smooth experience. I needed a professional website where customers could easily find our services and get in touch. Everything looks clean and professional. Would definitely recommend the team."
+    },
+    {
+        "name": "Oliver Bennett",
+        "role": "Owner",
+        "business": "Bennett Auto Care · Bristol",
+        "rating": 5,
+        "date": "2026-10",
+        "project": "",
+        "text": "Our previous website was outdated and difficult to manage. The new one is much easier to use, and the whole process was straightforward. They kept us informed and were happy to make adjustments along the way."
+    },
+    {
+        "name": "Charlotte Evans",
+        "role": "Founder",
+        "business": "Evans Online Boutique · Nottingham",
+        "rating": 5,
+        "date": "2026-10",
+        "project": "",
+        "text": "The online store turned out better than I expected. Product pages are well organised and the overall shopping experience feels much more professional. There were a few changes during development, but the team handled them well."
+    },
+    {
+        "name": "Thomas Walker",
+        "role": "CEO",
+        "business": "Walker Logistics Ltd · Sheffield",
+        "rating": 4,
+        "date": "2026-09",
+        "project": "",
+        "text": "We needed something more tailored than an off-the-shelf solution. They listened to how our business operates and built around those requirements. Good communication, sensible approach and quality delivery."
+    },
+    {
+        "name": "Sophie Richardson",
+        "role": "Practice Manager",
+        "business": "Sophie Richardson Photography · Liverpool",
+        "rating": 5,
+        "date": "2026-09",
+        "project": "",
+        "text": "I wanted a website that showcased my photography without feeling cluttered. They understood the brief straight away. The layout is simple, elegant and does exactly what I wanted. Very pleased!"
+    },
+    {
+        "name": "Matthew Harris",
+        "role": "Owner",
+        "business": "Harris Property Management · Reading",
+        "rating": 5,
+        "date": "2026-08",
+        "project": "",
+        "text": "From the first conversation, the team were professional and approachable. We needed a solution to simplify some internal processes, and they delivered something practical rather than overcomplicating things. A positive experience overall."
+    },
+    {
+        "name": "Rebecca Thompson",
+        "role": "Head Teacher",
+        "business": "Thompson Business Consultancy · Oxford",
+        "rating": 5,
+        "date": "2026-08",
+        "project": "",
+        "text": "Really impressed with the attention to detail. The website looks professional, loads well and is easy for visitors to navigate. The team were responsive whenever we had questions. Happy with the service from start to finish."
+    }
+]
