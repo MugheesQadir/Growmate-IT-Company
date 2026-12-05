@@ -1,0 +1,10 @@
+# Cloudflare Pages redirects
+# Old case study pages now live at project.html?p=ID
+/project-nexura-interior.html  /project.html?p=nexura  301
+/project-nexura-interior       /project.html?p=nexura  301
+/project-al-nasr-school.html   /project.html?p=alnasr  301
+/project-al-nasr-school        /project.html?p=alnasr  301
+/project-growmate.html         /projects.html          301
+/project-growmate              /projects.html          301
+/portfolio.html                /projects.html          301
+/portfolio                     /projects.html          301

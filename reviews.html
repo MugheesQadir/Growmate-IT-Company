@@ -8,7 +8,7 @@
     <meta name="description" content="Read real reviews from businesses that have worked with Growmate IT Company, or leave your own review.">
     <meta name="theme-color" content="#1b1b1f">
 
-    <!-- When you have a domain, add: <link rel="canonical" href="https://yourdomain.co.uk/reviews.html"> -->
+    <!-- When you have a domain, add: <link rel="canonical" href="https://www.growmate.co.uk/reviews.html"> -->
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Growmate IT Company">
@@ -99,62 +99,10 @@
         <section class="section">
             <div class="container">
 
-                <!-- ===== A) EMPTY STATE (shown now) =====
-                     When you add your FIRST real review below:
-                     add "d-none" to this div to hide it. -->
-                <div class="empty-state reveal">
-                    <div class="icon-box"><i class="fas fa-star"></i></div>
-                    <h2 class="h3">We're collecting our first reviews</h2>
-                    <p class="text-muted-2 mx-auto max-w-700">Growmate is a new company, and we would rather show you no reviews than fake ones. Reviews from our clients will appear here as projects are completed.</p>
-                    <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
-                        <a href="projects.html" class="btn btn-brand">See Our Projects</a>
-                        <a href="#leave-review" class="btn btn-outline-brand">Leave a Review</a>
-                    </div>
-                </div>
-
-
-                <!-- ===== B) RATING SUMMARY (hidden) =====
-                     Show this when you have 3 or more real reviews:
-                     1. Write your real average and the real number of reviews
-                     2. Delete "d-none" -->
-                <div class="rating-summary mb-5 d-none">
-                    <div class="big">5.0</div>
-                    <div>
-                        <div class="stars mb-1" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                        <span class="text-muted-2">Based on X real client reviews</span>
-                    </div>
-                    <div class="ms-auto">
-                        <!-- Put your Google Business Profile link here -->
-                        <a href="https://YOUR-GOOGLE-PROFILE-LINK" target="_blank" rel="noopener" class="btn btn-outline-brand btn-sm"><i class="fab fa-google me-2"></i>See us on Google</a>
-                    </div>
-                </div>
-
-
-                <!-- ===== C) REVIEW CARDS (hidden) =====
-                     For each REAL review:
-                     1. Copy one card block (from <div class="col-md-6 col-lg-4"> to its </div>)
-                     2. Write the client's own words (fix spelling only, never change meaning)
-                     3. Add their name, business, town, date and the project link
-                     4. Use their initials in the avatar
-                     Then delete "d-none" from the row below. -->
-                <div class="row g-4 d-none">
-
-                    <div class="col-md-6 col-lg-4">
-                        <article class="review-card">
-                            <div class="stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                            <p class="review-text">CLIENT'S REAL REVIEW TEXT</p>
-                            <p class="small text-muted-2 mb-0">
-                                <i class="fas fa-calendar me-1"></i> Month Year ·
-                                <a href="project-nexura-interior.html">View project</a>
-                            </p>
-                            <div class="review-author">
-                                <div class="avatar">AB</div>
-                                <div><strong>Client Name</strong><span>Business name, Town</span></div>
-                            </div>
-                        </article>
-                    </div>
-
-                </div>
+                <!-- REVIEWS: built automatically from assets/js/data/reviews.js.
+                     The average star rating is worked out for you.
+                     While there are no reviews, a "collecting our first reviews" box shows. -->
+                <div data-render="reviews-page"></div>
 
             </div>
         </section>
@@ -342,6 +290,9 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/data/projects.js"></script>
+    <script src="assets/js/data/reviews.js"></script>
+    <script src="assets/js/site-content.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 
