@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Website Editor | Growmate</title>
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" href="assets/images/brand/favicon.jpeg">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <style>
         body { padding-top: 0; background: var(--soft); }
-        .ed-top { background: #141418; color: #c3ced2; padding: 22px 0; }
+        .ed-top { background: #1b1a1f; color: #c3ced2; padding: 22px 0; }
         .ed-top h1 { color: #fff; font-size: 1.5rem; margin: 0; }
         .ed-tabs .nav-link { font-weight: 700; color: var(--ink); }
         .ed-tabs .nav-link.active { color: var(--teal-dark); border-bottom: 3px solid var(--teal); }
@@ -27,7 +27,13 @@
         .ed-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
         .ed-card label { font-weight: 700; font-size: 0.88rem; color: var(--ink); margin-bottom: 4px; }
         .ed-help { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-        .ed-preview { width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); margin-top: 6px; }
+        .ed-preview { width: 100%; max-height: 160px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line); margin-top: 6px; }
+        .ed-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .ed-strip figure { margin: 0; width: 110px; }
+        .ed-strip img { width: 110px; height: 70px; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); }
+        .ed-strip .tall img { height: 110px; width: 60px; }
+        .ed-strip .tall { width: 60px; }
+        .ed-strip figcaption { font-size: 0.7rem; color: var(--muted); line-height: 1.2; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .ed-save { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 14px 0; z-index: 5; }
         .ed-dirty { display: none; color: #9b2020; font-weight: 700; }
         .ed-dirty.show { display: inline; }
@@ -86,6 +92,31 @@
         }
         function lines(text) { return String(text || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean); }
         function slug(t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+
+        /* Screenshots are saved as { "src": "path", "caption": "text" }.
+           In the editor you type one per line:  path | caption  */
+        function toImages(text) {
+            return lines(text).map(function (l) {
+                const parts = l.split('|');
+                const src = (parts[0] || '').trim();
+                const caption = parts.slice(1).join('|').trim();
+                return caption ? { src: src, caption: caption } : { src: src };
+            }).filter(function (o) { return o.src; });
+        }
+        function imageList(value) {
+            if (!value) return [];
+            if (!Array.isArray(value)) value = [value];
+            return value.map(function (o) {
+                if (o && typeof o === 'object') return { src: String(o.src || ''), caption: String(o.caption || '') };
+                const parts = String(o || '').split('|');
+                return { src: (parts[0] || '').trim(), caption: parts.slice(1).join('|').trim() };
+            }).filter(function (o) { return o.src; });
+        }
+        function stripHtml(value, tall) {
+            return imageList(value).map(function (o) {
+                return '<figure' + (tall ? ' class="tall"' : '') + '><img src="' + esc(o.src) + '" alt="" loading="lazy"><figcaption>' + esc(o.caption || o.src.split('/').pop()) + '</figcaption></figure>';
+            }).join('');
+        }
 
         /* ---------- Load ---------- */
         Promise.all(Object.keys(FILES).map(function (k) {
@@ -184,9 +215,9 @@
                         const parts = l.split('|');
                         return { value: (parts[0] || '').trim(), label: (parts.slice(1).join('|') || '').trim() };
                     });
+                    if (kind === 'images') v = toImages(v);
                     if (kind === 'number') v = Number(v);
                     item[f] = v;
-                    if (f === 'featured' && v) list.forEach(function (o) { if (o !== item) o.featured = false; });
                     if (f === 'name' && tab === 'projects' && !item._idTouched) {
                         item.id = slug(v); const idBox = ed.querySelector('[data-field="id"]'); if (idBox) idBox.value = item.id;
                     }
@@ -194,6 +225,10 @@
                     if (input.getAttribute('data-preview')) {
                         const img = document.getElementById(input.getAttribute('data-preview'));
                         if (img) { img.src = v; img.style.display = v ? '' : 'none'; }
+                    }
+                    if (input.getAttribute('data-strip')) {
+                        const strip = document.getElementById(input.getAttribute('data-strip'));
+                        if (strip) strip.innerHTML = stripHtml(v, input.getAttribute('data-tall') === '1');
                     }
                     markDirty();
                     const label = ed.querySelector('.ed-item.active');
@@ -228,9 +263,16 @@
             let v = value;
             if (kind === 'lines') v = (value || []).join('\n');
             if (kind === 'results') v = (value || []).map(function (r) { return r.value + ' | ' + r.label; }).join('\n');
+            if (kind === 'images') v = imageList(value).map(function (o) { return o.src + (o.caption ? ' | ' + o.caption : ''); }).join('\n');
             return '<div class="mb-3"><label class="form-label">' + label + '</label>' +
                 '<textarea class="form-control" rows="' + (rows || 3) + '" data-field="' + field + '"' + (kind ? ' data-kind="' + kind + '"' : '') + '>' + esc(v) + '</textarea>' +
                 (help ? '<div class="ed-help">' + help + '</div>' : '') + '</div>';
+        }
+        function images(label, field, value, help, rows, stripId, tall) {
+            return area(label, field, value, help, 'images', rows).replace('data-kind="images"',
+                'data-kind="images" data-strip="' + stripId + '"' + (tall ? ' data-tall="1"' : '')).replace(/<\/div>$/, function () {
+                    return '<div class="ed-strip" id="' + stripId + '">' + stripHtml(value, tall) + '</div></div>';
+                });
         }
         function image(label, field, value, id) {
             return '<div class="mb-3"><label class="form-label">' + label + '</label>' +
@@ -249,7 +291,7 @@
         /* ---------- Projects ---------- */
         function newProject() {
             return { id: 'new-project', name: 'New Project', featured: false, type: 'Website', link: '', client: '', industry: '', location: '', year: String(new Date().getFullYear()),
-                image: 'assets/images/projects/', mobileImage: '', screenshots: [], shortText: '', about: '', challenge: '', results: [],
+                image: 'assets/images/projects/', mobileImage: [], screenshots: [], shortText: '', about: '', challenge: '', results: [],
                 features: [], adminFeatures: [], qualityFeatures: [], technologies: [] };
         }
         function projectForm(p) {
@@ -261,16 +303,18 @@
                 '<datalist id="types">' + TYPES.map(function (t) { return '<option value="' + t + '">'; }).join('') + '</datalist></div></div><div class="col-md-6">' +
                 text('Live website link', 'link', p.link, 'Leave empty if there is no live site. Starts with https://') + '</div><div class="col-12 mb-3">' +
                 '<div class="form-check"><input class="form-check-input" type="checkbox" id="feat" data-field="featured"' + (p.featured ? ' checked' : '') + '>' +
-                '<label class="form-check-label fw-normal" for="feat">Featured: show this project big on the Home page (only one project)</label></div></div></div>' +
+                '<label class="form-check-label fw-normal" for="feat">Featured: show this project big on the Home page (best with 1 to 3 featured projects)</label></div></div></div>' +
 
                 '<h2 class="h5 mb-3 mt-2">Facts</h2><div class="row"><div class="col-md-6">' +
                 text('Client', 'client', p.client) + '</div><div class="col-md-6">' + text('Industry', 'industry', p.industry) + '</div><div class="col-md-6">' +
                 text('Location', 'location', p.location) + '</div><div class="col-md-6">' + text('Year', 'year', p.year) + '</div></div>' +
 
-                '<h2 class="h5 mb-3 mt-2">Images</h2><div class="row"><div class="col-md-6">' +
-                image('Main screenshot (desktop)', 'image', p.image, 'pv1') + '</div><div class="col-md-6">' +
-                image('Phone screenshot (optional)', 'mobileImage', p.mobileImage, 'pv2') + '</div></div>' +
-                area('More screenshots (one path per line)', 'screenshots', p.screenshots, '', 'lines', 2) +
+                '<h2 class="h5 mb-3 mt-2">Images</h2>' +
+                image('Main screenshot (desktop home page)', 'image', p.image, 'pv1') +
+                images('Phone screenshots (optional)', 'mobileImage', p.mobileImage,
+                    'One per line: <code>path | caption</code>. The first one is shown in front of the main screenshot.', 2, 'strip1', true) +
+                images('More screenshots (gallery on the case study page)', 'screenshots', p.screenshots,
+                    'One per line: <code>assets/images/projects/name.webp | Caption</code>. Best size: 1920 x 1200. The main screenshot is added first by itself.', 8, 'strip2', false) +
 
                 '<h2 class="h5 mb-3 mt-2">Text</h2>' +
                 area('Short text (for cards)', 'shortText', p.shortText, '1–2 sentences.', '', 2) +

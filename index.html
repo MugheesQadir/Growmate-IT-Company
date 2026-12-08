@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Growmate IT Company | UK Software House: Websites, Apps &amp; Systems</title>
+    <title>Growmate IT Company | Websites, Apps &amp; Software for UK Businesses</title>
     <meta name="description"
         content="Growmate IT Company builds professional business websites from £99 with domain, hosting and business email included. Also mobile apps, booking systems and Meta ads.">
-    <meta name="theme-color" content="#1b1b1f">
+    <meta name="theme-color" content="#1b1a1f">
 
     <!-- When you have a domain, add: <link rel="canonical" href="https://www.growmate.co.uk/"> -->
 
@@ -17,10 +17,16 @@
     <meta property="og:title" content="Your Business Online for Just £99 | Growmate IT Company">
     <meta property="og:description"
         content="Professional websites, apps and IT services at fair prices. One-time payment, no hidden fees.">
-    <meta property="og:image" content="assets/images/brand/logo-square.webp">
+    <meta property="og:image" content="assets/images/brand/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Growmate IT Company: websites, apps and business software for UK businesses">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="assets/images/brand/favicon.jpeg">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="assets/images/brand/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +70,7 @@
                 <div class="row align-items-center g-5">
 
                     <div class="col-lg-6 reveal">
-                        <span class="hero-badge"><span class="dot"></span> UK Software House · Websites from £99</span>
+                        <span class="hero-badge"><span class="dot"></span> Software House for UK Businesses<span class="d-none d-sm-inline">&nbsp;· Websites from £99</span></span>
                         <h1 class="hero-title">We build software that <span class="text-gradient">grows your business</span></h1>
                         <p class="hero-lead">Websites, online stores, mobile apps and business systems, designed, built and launched by one friendly team. Clear prices, no hidden fees.</p>
                         <div class="d-flex flex-wrap gap-2">
@@ -148,8 +154,8 @@
             <div class="container">
                 <div class="text-center">
                     <span class="eyebrow">What We Do</span>
-                    <h2 class="section-title">More ways we help you <span>grow</span></h2>
-                    <p class="section-sub">From a simple website to custom software, at reasonable prices with clear
+                    <h2 class="section-title">Everything you need to <span>grow online</span></h2>
+                    <p class="section-sub">From a simple website to custom software, at fair prices with clear
                         communication.</p>
                 </div>
 
@@ -248,13 +254,14 @@
         </section>
 
 
-        <!-- ========== 5. FEATURED PROJECT ==========
-             Built automatically from assets/js/data/projects.js (the project with featured: true) -->
+        <!-- ========== 5. FEATURED WORK ==========
+             Built automatically from assets/data/projects.json (every project ticked "Featured" in the editor) -->
         <section class="section bg-navy">
             <div class="container" data-render="featured-project"></div>
         </section>
 
-        <!-- ========== 5b. RECENT PROJECTS (built automatically, featured project not repeated) ========== -->
+        <!-- ========== 5b. MORE PROJECTS (built automatically; featured projects are not repeated.
+             This section hides itself when every project is featured) ========== -->
         <section class="section">
             <div class="container">
                 <div class="row align-items-end mb-5 g-3">
@@ -272,14 +279,14 @@
 
 
         <!-- ========== 6. REVIEWS ==========
-             Built automatically from assets/js/data/reviews.js (3 newest).
+             Built automatically from assets/data/reviews.json (3 newest).
              This whole section hides itself when there are no reviews. -->
         <section class="section bg-soft">
             <div class="container">
                 <div class="text-center">
                     <span class="eyebrow">Reviews</span>
                     <h2 class="section-title">What our <span>clients</span> say</h2>
-                    <p class="section-sub">Real words from real businesses we have worked with.</p>
+                    <p class="section-sub">Feedback from the businesses we have worked with.</p>
                 </div>
                 <div class="row g-4 justify-content-center" data-render="reviews-home"></div>
                 <div class="text-center mt-5">
@@ -290,7 +297,7 @@
 
 
         <!-- ========== 7. INDUSTRIES ========== -->
-        <section class="section bg-soft">
+        <section class="section">
             <div class="container">
                 <div class="text-center">
                     <span class="eyebrow">Industries</span>
@@ -332,7 +339,7 @@
 
 
         <!-- ========== 8. PROCESS ========== -->
-        <section class="section">
+        <section class="section bg-soft">
             <div class="container">
                 <div class="text-center">
                     <span class="eyebrow">How It Works</span>

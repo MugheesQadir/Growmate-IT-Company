@@ -10,16 +10,22 @@
     <meta name="description" content="A professional business website for a one-time £99, with domain, hosting, business email and Google Business Profile setup included. Built for UK small businesses.">
     <meta property="og:title" content="Business Websites from £99 | Growmate IT Company">
     <meta property="og:description" content="A professional website with domain, hosting and business email included. One-time payment.">
-    <meta property="og:image" content="assets/images/services/websites.avif">
+    <meta property="og:image" content="assets/images/brand/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Growmate IT Company: websites, apps and business software for UK businesses">
     <!-- ===== END PART 1 ===== -->
 
-    <meta name="theme-color" content="#1b1b1f">
-    <!-- When you have a domain, add: <link rel="canonical" href="https://www.growmate.co.uk/service-websites.html"> -->
+    <meta name="theme-color" content="#1b1a1f">
+    <!-- When you have a domain, add: <link rel="canonical" href="https://www.growmate.co.uk/service-websites"> -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Growmate IT Company">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="assets/images/brand/favicon.jpeg">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="assets/images/brand/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -247,8 +253,8 @@
 
 
         <!-- ========== RELATED PROJECTS ==========
-             Built automatically from assets/js/data/projects.js
-             (shows projects with "website" in their categories; hides itself if there are none) -->
+             Built automatically from assets/data/projects.json
+             (shows projects whose type is in data-types below; hides itself if there are none) -->
         <section class="section bg-soft">
             <div class="container">
                 <div class="row align-items-end mb-5 g-3">
@@ -260,7 +266,7 @@
                         <a href="projects.html" class="link-arrow">View all projects <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
-                <div class="row g-4 justify-content-center" data-render="project-grid" data-types="Website,Online Store" data-limit="3"></div>
+                <div class="row g-4 justify-content-center" data-render="project-grid" data-types="Website,Online Store,Web App" data-limit="3"></div>
             </div>
         </section>
 

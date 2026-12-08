@@ -8,7 +8,7 @@
      1. Loads the menu   (partials/header.html)
      2. Loads the footer (partials/footer.html)
      3. Loads your data  (assets/data/projects.json, reviews.json, settings.json)
-     4. Builds project cards, case study pages and reviews
+     4. Builds project showcases, case study pages, screenshot galleries and reviews
      5. Turns on the menu, animations, filters, cookie notice and contact form
 
    To change content, use editor.html (or edit the files in assets/data/).
@@ -22,6 +22,7 @@
     const ROOT = SCRIPT_URL.replace(/assets\/js\/app\.js.*$/, '');
 
     const STATE = { projects: [], reviews: [], settings: {} };
+    const GALLERIES = [];
 
     /* =====================================================
        SMALL HELPERS
@@ -44,8 +45,9 @@
         return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     }
     function caseUrl(p) { return 'project.html?p=' + encodeURIComponent(p.id); }
-    function featuredProject() {
-        return STATE.projects.filter(function (p) { return p.featured; })[0] || STATE.projects[0] || null;
+    function featuredProjects() {
+        const list = STATE.projects.filter(function (p) { return p.featured; });
+        return list.length ? list : STATE.projects.slice(0, 1);
     }
     function findProject(id) {
         return STATE.projects.filter(function (p) { return p.id === id; })[0] || null;
@@ -58,6 +60,54 @@
         return '<ul class="check-list mb-0">' + (items || []).map(function (t) {
             return '<li>' + esc(t) + '</li>';
         }).join('') + '</ul>';
+    }
+    function shortLabel(label) {
+        return String(label || '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    }
+
+    /* Images can be written as one path, a list of paths, "path | caption" or { "src": "", "caption": "" } */
+    function asList(v) {
+        if (Array.isArray(v)) return v;
+        return v ? [v] : [];
+    }
+    function niceName(path, p) {
+        let words = String(path).split('/').pop().replace(/\.[a-z0-9]+$/i, '').split(/[-_\s]+/).filter(Boolean);
+        if (words.length > 1 && p && words[0].toLowerCase() === String(p.id || '').toLowerCase()) words = words.slice(1);
+        words = words.filter(function (w) { return !/^mobile$/i.test(w); });
+        const text = words.join(' ');
+        return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+    function toImages(value, p) {
+        const seen = {};
+        const out = [];
+        asList(value).forEach(function (item) {
+            let src = '';
+            let caption = '';
+            if (item && typeof item === 'object') {
+                src = item.src;
+                caption = item.caption;
+            } else {
+                const parts = String(item || '').split('|');
+                src = parts[0];
+                caption = parts.slice(1).join('|');
+            }
+            src = String(src || '').trim();
+            caption = String(caption || '').trim();
+            if (!safeUrl(src) || seen[src]) return;
+            seen[src] = true;
+            caption = caption || niceName(src, p);
+            out.push({ src: src, caption: caption, alt: p.name + ': ' + caption });
+        });
+        return out;
+    }
+    function phoneImages(p) { return toImages(p.mobileImage, p); }
+    function galleryImages(p) {
+        const list = toImages(p.screenshots, p);
+        const cover = String(p.image || '').trim();
+        if (cover && !list.some(function (s) { return s.src === cover; })) {
+            list.unshift({ src: cover, caption: 'Home page', alt: p.name + ': Home page' });
+        }
+        return list;
     }
 
     function loadText(path) {
@@ -90,7 +140,7 @@
 
 
     /* =====================================================
-       4. PROJECT CARDS
+       4. PROJECTS
        ===================================================== */
     function liveButton(p, cls, text) {
         const url = safeUrl(p.link);
@@ -99,15 +149,24 @@
             esc(text || 'View Live') + ' <i class="fas fa-arrow-up-right-from-square ms-1"></i></a>';
     }
     function browserFrame(src, alt, label, lazy) {
-        if (!src) return '';
+        if (!safeUrl(src)) return '';
         return '<div class="browser-frame"><div class="browser-bar"><span></span><span></span><span></span><em>' + esc(label) + '</em></div>' +
-            '<img src="' + esc(safeUrl(src)) + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + ' width="1920" height="1200"></div>';
+            '<img src="' + esc(safeUrl(src)) + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + ' decoding="async" width="1920" height="1200"></div>';
+    }
+    /* Desktop screenshot in a browser window, with the phone screenshot in front of it */
+    function showcase(p, lazy, size) {
+        const phone = phoneImages(p)[0];
+        return '<div class="showcase-stage' + (size ? ' ' + size : '') + (phone ? ' has-phone' : '') + '">' +
+            browserFrame(p.image, p.name + ' website on a computer', domainOf(p.link) || p.name, lazy) +
+            (phone ? '<div class="phone-frame"><img src="' + esc(safeUrl(phone.src)) + '" alt="' + esc(p.name) + ' website on a phone"' +
+                (lazy ? ' loading="lazy"' : '') + ' decoding="async" width="1080" height="2403"></div>' : '') +
+            '</div>';
     }
     function projectCard(p, headingTag) {
         const h = headingTag || 'h3';
         return '<article class="project-card">' +
             '<a class="project-thumb framed" href="' + caseUrl(p) + '" aria-label="' + esc(p.name) + ' case study">' +
-            (p.image ? '<img src="' + esc(safeUrl(p.image)) + '" alt="' + esc(p.name) + ' screenshot" loading="lazy" width="1920" height="1200">' : '') +
+            (safeUrl(p.image) ? '<img src="' + esc(safeUrl(p.image)) + '" alt="' + esc(p.name) + ' screenshot" loading="lazy" decoding="async" width="1920" height="1200">' : '') +
             '</a>' +
             '<div class="project-body">' +
             '<div><span class="tag">' + esc(p.type) + '</span>' + (p.industry ? '<span class="tag light">' + esc(p.industry) + '</span>' : '') + '</div>' +
@@ -118,30 +177,41 @@
             liveButton(p, 'btn btn-outline-brand btn-sm') +
             '</div></div></article>';
     }
+    function miniStats(p) {
+        const list = (p.results || []).filter(function (r) { return r && r.value; }).slice(0, 3);
+        if (!list.length) return '';
+        return '<div class="mini-stats">' + list.map(function (r) {
+            return '<div><b>' + esc(r.value) + '</b><span>' + esc(shortLabel(r.label)) + '</span></div>';
+        }).join('') + '</div>';
+    }
 
-    /* Home: big featured project */
+    /* Home: featured projects, shown big (every project ticked "featured") */
     function renderFeatured(el) {
-        const p = featuredProject();
-        if (!p) { hide(el); return; }
-        const label = domainOf(p.link) || p.name;
-        const pills = (p.technologies || []).slice(0, 6).map(function (t) {
-            return '<span><i class="fas fa-check"></i> ' + esc(t) + '</span>';
+        const list = featuredProjects();
+        if (!list.length) { hide(el); return; }
+        let h = '<div class="text-center">' +
+            '<span class="eyebrow">Featured Work</span>' +
+            '<h2 class="section-title">Projects we are <span>proud of</span></h2>' +
+            '<p class="section-sub">Real projects we designed, built and launched, from the first idea to the live website.</p></div>';
+        h += list.map(function (p, i) {
+            const pills = (p.technologies || []).slice(0, 5).map(function (t) {
+                return '<span><i class="fas fa-check"></i> ' + esc(t) + '</span>';
+            }).join('');
+            /* Picture first on phones; on computers the sides swap for every other project */
+            return '<div class="row align-items-center g-5 featured-item">' +
+                '<div class="col-lg-7 reveal d2' + (i % 2 ? '' : ' order-lg-2') + '">' + showcase(p, true) + '</div>' +
+                '<div class="col-lg-5 reveal' + (i % 2 ? '' : ' order-lg-1') + '">' +
+                '<div class="mb-2"><span class="tag">' + esc(p.type) + '</span>' + (p.industry ? '<span class="tag light">' + esc(p.industry) + '</span>' : '') + '</div>' +
+                '<h3 class="featured-title">' + esc(p.name) + '</h3>' +
+                '<p class="lead-lg">' + esc(p.shortText) + '</p>' +
+                miniStats(p) +
+                '<div class="feature-pills">' + pills + '</div>' +
+                '<div class="d-flex flex-wrap gap-2">' +
+                '<a href="' + caseUrl(p) + '" class="btn btn-brand">Read the Case Study</a>' +
+                liveButton(p, 'btn btn-outline-light-brand', 'Visit Website') +
+                '</div></div></div>';
         }).join('');
-        el.innerHTML =
-            '<div class="row align-items-center g-5">' +
-            '<div class="col-lg-5 reveal">' +
-            '<span class="eyebrow">Featured Project</span>' +
-            '<h2 class="section-title">' + esc(p.name) + '</h2>' +
-            '<p class="lead-lg">' + esc(p.shortText) + '</p>' +
-            '<div class="feature-pills">' + pills + '</div>' +
-            '<div class="d-flex flex-wrap gap-2">' +
-            '<a href="' + caseUrl(p) + '" class="btn btn-brand">Read the Case Study</a>' +
-            liveButton(p, 'btn btn-outline-light-brand', 'Visit Website') +
-            '</div></div>' +
-            '<div class="col-lg-7 reveal d2"><div class="showcase-stage">' +
-            browserFrame(p.image, p.name + ' home page', label, true) +
-            (p.mobileImage ? '<div class="phone-frame"><img src="' + esc(safeUrl(p.mobileImage)) + '" alt="' + esc(p.name) + ' on a phone" loading="lazy" width="1080" height="2400"></div>' : '') +
-            '</div></div></div>';
+        el.innerHTML = h;
     }
 
     /* Grids: home "more work" and service pages */
@@ -150,8 +220,8 @@
         const types = (el.getAttribute('data-types') || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
         if (types.length) items = items.filter(function (p) { return types.indexOf(p.type) !== -1; });
         if (el.getAttribute('data-exclude-featured') === 'true') {
-            const f = featuredProject();
-            items = items.filter(function (p) { return p !== f; });
+            const featured = featuredProjects();
+            items = items.filter(function (p) { return featured.indexOf(p) === -1; });
         }
         const limit = parseInt(el.getAttribute('data-limit') || '0', 10);
         if (limit) items = items.slice(0, limit);
@@ -169,20 +239,20 @@
         const types = [];
         list.forEach(function (p) { if (p.type && types.indexOf(p.type) === -1) types.push(p.type); });
 
-        let html = '<div class="filter-bar" role="group" aria-label="Filter projects">' +
+        let html = (types.length > 1 ? '<div class="filter-bar" role="group" aria-label="Filter projects">' +
             '<button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All Projects</button>' +
             types.map(function (t) {
                 return '<button class="filter-btn" type="button" data-filter="' + esc(slug(t)) + '" aria-pressed="false">' + esc(t) + '</button>';
-            }).join('') + '</div><div class="row g-4">';
+            }).join('') + '</div>' : '') + '<div class="row g-4">';
 
         list.forEach(function (p, i) {
             const cat = esc(slug(p.type));
             if (p.featured) {
-                html += '<div class="col-12 filter-item" data-category="' + cat + '"><article class="project-card"><div class="row g-0">' +
+                html += '<div class="col-12 filter-item" data-category="' + cat + '"><article class="project-card project-card-lg"><div class="row g-0">' +
                     '<div class="col-lg-7"><a class="project-thumb framed fill" href="' + caseUrl(p) + '" aria-label="' + esc(p.name) + ' case study">' +
-                    (p.image ? '<img src="' + esc(safeUrl(p.image)) + '" alt="' + esc(p.name) + ' screenshot" loading="lazy" width="1920" height="1200">' : '') +
+                    (safeUrl(p.image) ? '<img src="' + esc(safeUrl(p.image)) + '" alt="' + esc(p.name) + ' screenshot" loading="lazy" decoding="async" width="1920" height="1200">' : '') +
                     '</a></div><div class="col-lg-5"><div class="project-body project-body-lg">' +
-                    '<div><span class="tag dark">Featured</span><span class="tag">' + esc(p.type) + '</span></div>' +
+                    '<div><span class="tag dark">Featured</span><span class="tag">' + esc(p.type) + '</span>' + (p.industry ? '<span class="tag light">' + esc(p.industry) + '</span>' : '') + '</div>' +
                     '<h2 class="h3">' + esc(p.name) + '</h2><p>' + esc(p.shortText) + '</p>' +
                     '<div class="mb-2">' + (p.technologies || []).slice(0, 4).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>' +
                     '<div class="project-actions"><a href="' + caseUrl(p) + '" class="btn btn-brand btn-sm">Case Study</a>' +
@@ -192,6 +262,33 @@
             }
         });
         el.innerHTML = html + '</div>';
+    }
+
+    /* Screenshot gallery: big picture + small pictures underneath. Click to see full size. */
+    function galleryHtml(items, label) {
+        const id = GALLERIES.push(items) - 1;
+        const first = items[0];
+        return '<div class="gallery" data-gallery="' + id + '">' +
+            '<button type="button" class="gallery-main" aria-label="See this screenshot full size">' +
+            '<span class="browser-frame"><span class="browser-bar"><span></span><span></span><span></span><em>' + esc(label) + '</em></span>' +
+            '<span class="gallery-stage"><img src="' + esc(safeUrl(first.src)) + '" alt="' + esc(first.alt) + '" loading="lazy" decoding="async"></span></span>' +
+            '<span class="gallery-zoom" aria-hidden="true"><i class="fas fa-expand"></i></span>' +
+            '</button>' +
+            '<p class="gallery-caption" aria-live="polite"><b>1 / ' + items.length + '</b><span>' + esc(first.caption) + '</span></p>' +
+            (items.length > 1 ? '<div class="gallery-thumbs">' + items.map(function (it, i) {
+                return '<button type="button" class="gallery-thumb' + (i ? '' : ' active') + '" data-i="' + i + '"' + (i ? '' : ' aria-current="true"') + '>' +
+                    '<span class="thumb-img"><img src="' + esc(safeUrl(it.src)) + '" alt="" loading="lazy" decoding="async"></span>' +
+                    '<span class="thumb-cap">' + esc(it.caption) + '</span></button>';
+            }).join('') + '</div>' : '') +
+            '</div>';
+    }
+    function phonesHtml(items) {
+        const id = GALLERIES.push(items) - 1;
+        return '<div class="phone-row">' + items.map(function (it, i) {
+            return '<button type="button" class="phone-zoom" data-zoom="' + id + '" data-i="' + i + '" aria-label="See full size: ' + esc(it.caption) + '">' +
+                '<span class="phone-frame"><img src="' + esc(safeUrl(it.src)) + '" alt="' + esc(it.alt) + '" loading="lazy" decoding="async" width="1080" height="2403"></span>' +
+                '<span class="thumb-cap">' + esc(it.caption) + '</span></button>';
+        }).join('') + '</div>';
     }
 
     /* Case study page: project.html?p=ID */
@@ -215,12 +312,15 @@
         const next = STATE.projects[idx + 1];
         const facts = [['Client', p.client], ['Industry', p.industry], ['Location', p.location], ['Year', p.year]]
             .filter(function (f) { return f[1]; });
+        const shots = galleryImages(p);
+        const phones = phoneImages(p);
+        const hasCover = !!safeUrl(p.image);
         let h = '';
 
-        h += '<section class="page-hero case-hero"><div class="container">' +
+        h += '<section class="page-hero case-hero' + (hasCover ? ' has-showcase' : '') + '"><div class="container">' +
             '<nav class="breadcrumb-nav" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li>' +
             '<li><a href="projects.html">Projects</a></li><li aria-current="page">' + esc(p.name) + '</li></ol></nav>' +
-            '<div class="mb-3"><span class="tag dark">' + esc(p.type) + '</span></div>' +
+            '<div class="mb-3"><span class="tag">' + esc(p.type) + '</span>' + (p.industry ? '<span class="tag">' + esc(p.industry) + '</span>' : '') + '</div>' +
             '<h1>' + esc(p.name) + '</h1><p>' + esc(p.shortText) + '</p>' +
             '<div class="d-flex flex-wrap gap-2 mt-4">' + liveButton(p, 'btn btn-brand btn-lg', 'Visit Live Website') +
             '<a href="contact.html" class="btn btn-outline-light-brand btn-lg">Build Something Similar</a></div>' +
@@ -229,12 +329,12 @@
             }).join('') + '</div>' : '') +
             '</div></section>';
 
-        if (p.image) {
-            h += '<section class="section-sm"><div class="container"><div class="reveal">' +
-                browserFrame(p.image, p.name + ' home page', label, false) + '</div></div></section>';
+        if (hasCover) {
+            h += '<section class="case-showcase"><div class="container"><div class="case-showcase-inner reveal">' +
+                showcase(p, false, 'lg') + '</div></div></section>';
         }
         if (p.results && p.results.length) {
-            h += '<section class="section-sm pt-0"><div class="container"><div class="highlight-strip reveal">' +
+            h += '<section class="section-sm' + (hasCover ? ' pt-4' : '') + '"><div class="container"><div class="highlight-strip reveal">' +
                 p.results.map(function (r) {
                     return '<div class="highlight"><div class="highlight-num">' + esc(r.value) + '</div><div class="highlight-label">' + esc(r.label) + '</div></div>';
                 }).join('') + '</div></div></section>';
@@ -265,17 +365,16 @@
                 }).join('') + '</div></div>';
         }
 
-        const shots = (p.screenshots || []).filter(Boolean);
-        if (shots.length || p.mobileImage) {
-            h += '<div class="cs-block reveal"><span class="eyebrow">Screenshots</span><h2>A closer look</h2><div class="row g-4 align-items-center">';
-            shots.forEach(function (s) {
-                h += '<div class="' + (p.mobileImage ? 'col-md-8' : 'col-12') + '">' + browserFrame(s, p.name + ' screenshot', label, true) + '</div>';
-            });
-            if (p.mobileImage) {
-                h += '<div class="' + (shots.length ? 'col-md-4' : 'col-md-5 mx-auto') + '"><div class="phone-frame"><img src="' + esc(safeUrl(p.mobileImage)) +
-                    '" alt="' + esc(p.name) + ' on a phone" loading="lazy" width="1080" height="2400"></div></div>';
-            }
-            h += '</div></div>';
+        if (shots.length) {
+            h += '<div class="cs-block reveal"><span class="eyebrow">Screenshots</span><h2>A closer look</h2>' +
+                '<p class="text-muted-2">' + (shots.length > 1 ? 'Choose a screenshot below. ' : '') + 'Click the big picture to see it full size.</p>' +
+                galleryHtml(shots, label) + '</div>';
+        }
+
+        if (phones.length) {
+            h += '<div class="cs-block reveal"><span class="eyebrow">Mobile</span><h2>On a phone</h2>' +
+                '<p class="text-muted-2">How the website looks on a phone. Click a phone to see it full size.</p>' +
+                phonesHtml(phones) + '</div>';
         }
 
         if (p.technologies && p.technologies.length) {
@@ -285,8 +384,8 @@
 
         const reviews = STATE.reviews.filter(function (r) { return r.project === p.id; });
         if (reviews.length) {
-            h += '<div class="cs-block reveal"><span class="eyebrow">Client Feedback</span><h2>What the client said</h2>' +
-                reviews.map(function (r) { return '<div class="mb-3">' + reviewCard(r) + '</div>'; }).join('') + '</div>';
+            h += '<div class="cs-block reveal"><span class="eyebrow">Client Feedback</span><h2>What the client said</h2><div class="row g-4">' +
+                reviews.map(function (r) { return '<div class="' + (reviews.length > 1 ? 'col-md-6' : 'col-12') + '">' + reviewCard(r) + '</div>'; }).join('') + '</div></div>';
         }
 
         h += '</div></div></div></section>';
@@ -296,14 +395,22 @@
             (next ? '<a href="' + caseUrl(next) + '" class="link-arrow">' + esc(next.name) + ' <i class="fas fa-arrow-right"></i></a>' : '<a href="projects.html" class="link-arrow">All projects <i class="fas fa-arrow-right"></i></a>') +
             '</div></div></section>';
 
+        const phone = STATE.settings.phone || '07913 174310';
         h += '<section class="section"><div class="container"><div class="cta-band reveal"><div class="row align-items-center g-4">' +
             '<div class="col-lg-6"><h2>Want something like this?</h2><p>Tell us what you need. The first conversation is free.</p></div>' +
-            '<div class="col-lg-6 text-lg-end"><a href="tel:+447913174310" class="cta-phone d-inline-block mb-3"><i class="fas fa-phone-alt me-2"></i>07913 174310</a>' +
+            '<div class="col-lg-6 text-lg-end"><a href="tel:' + esc(telLink(phone)) + '" class="cta-phone d-inline-block mb-3"><i class="fas fa-phone-alt me-2"></i>' + esc(phone) + '</a>' +
             '<div class="d-flex flex-wrap gap-2 justify-content-lg-end"><a href="contact.html" class="btn btn-brand">Start Your Project</a>' +
-            '<a href="https://wa.me/447913174310" target="_blank" rel="noopener" class="btn btn-outline-dark-brand"><i class="fab fa-whatsapp me-2"></i>WhatsApp</a>' +
+            '<a href="https://wa.me/' + esc(telLink(phone).replace('+', '')) + '" target="_blank" rel="noopener" class="btn btn-outline-dark-brand"><i class="fab fa-whatsapp me-2"></i>WhatsApp</a>' +
             '</div></div></div></div></div></section>';
 
         el.innerHTML = h;
+    }
+    /* "07913 174310" -> "+447913174310" */
+    function telLink(phone) {
+        const digits = String(phone || '').replace(/[^\d+]/g, '');
+        if (digits.indexOf('+') === 0) return digits;
+        if (digits.indexOf('0') === 0) return '+44' + digits.slice(1);
+        return digits;
     }
 
 
@@ -314,7 +421,7 @@
         n = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
         let s = '';
         for (let i = 1; i <= 5; i++) s += '<i class="' + (i <= n ? 'fas' : 'far') + ' fa-star"></i>';
-        return '<div class="stars" aria-label="' + n + ' out of 5 stars">' + s + '</div>';
+        return '<div class="stars" role="img" aria-label="' + n + ' out of 5 stars">' + s + '</div>';
     }
     function initials(name) {
         return String(name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
@@ -331,7 +438,7 @@
             '<p class="review-text">' + esc(r.text) + '</p>' +
             '<p class="small text-muted-2 mb-0">' + (r.date ? '<i class="fas fa-calendar me-1"></i> ' + esc(niceDate(r.date)) : '') +
             (proj ? (r.date ? ' · ' : '') + '<a href="' + caseUrl(proj) + '">' + esc(proj.name) + '</a>' : '') + '</p>' +
-            '<div class="review-author"><div class="avatar">' + esc(initials(r.name)) + '</div>' +
+            '<div class="review-author"><div class="avatar" aria-hidden="true">' + esc(initials(r.name)) + '</div>' +
             '<div><strong>' + esc(r.name) + '</strong><span>' + esc(who) + '</span></div></div></article>';
     }
     function newestReviews() {
@@ -381,6 +488,114 @@
 
 
     /* =====================================================
+       4c. SCREENSHOT VIEWER (full-size pictures)
+       ===================================================== */
+    let viewer = null;
+    function getViewer() {
+        if (viewer) return viewer;
+        const box = document.createElement('dialog');
+        box.className = 'lightbox';
+        box.setAttribute('aria-label', 'Screenshot viewer');
+        box.innerHTML =
+            '<button type="button" class="lb-btn lb-close" aria-label="Close"><i class="fas fa-xmark"></i></button>' +
+            '<button type="button" class="lb-btn lb-prev" aria-label="Previous screenshot"><i class="fas fa-chevron-left"></i></button>' +
+            '<figure class="lb-figure"><img alt=""><figcaption></figcaption></figure>' +
+            '<button type="button" class="lb-btn lb-next" aria-label="Next screenshot"><i class="fas fa-chevron-right"></i></button>';
+        document.body.appendChild(box);
+
+        const img = box.querySelector('img');
+        const caption = box.querySelector('figcaption');
+        const state = { list: [], i: 0, opener: null };
+
+        function show(i) {
+            const n = state.list.length;
+            state.i = (i + n) % n;
+            const item = state.list[state.i];
+            img.src = item.src;
+            img.alt = item.alt || item.caption || '';
+            caption.textContent = (n > 1 ? (state.i + 1) + ' / ' + n + '  ·  ' : '') + (item.caption || '');
+            box.classList.toggle('single', n < 2);
+        }
+        function close() {
+            if (box.open && box.close) box.close(); else { box.removeAttribute('open'); onClose(); }
+        }
+        function onClose() {
+            document.documentElement.classList.remove('lb-open');
+            if (state.opener) state.opener.focus();
+        }
+
+        box.querySelector('.lb-close').addEventListener('click', close);
+        box.querySelector('.lb-prev').addEventListener('click', function () { show(state.i - 1); });
+        box.querySelector('.lb-next').addEventListener('click', function () { show(state.i + 1); });
+        box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('lb-figure')) close(); });
+        box.addEventListener('close', onClose);
+        box.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); show(state.i - 1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); show(state.i + 1); }
+            if (e.key === 'Escape' && !box.close) close();
+        });
+        let startX = null;
+        box.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+        box.addEventListener('touchend', function (e) {
+            if (startX === null || state.list.length < 2) return;
+            const dx = e.changedTouches[0].clientX - startX;
+            startX = null;
+            if (Math.abs(dx) > 50) show(state.i + (dx < 0 ? 1 : -1));
+        });
+
+        viewer = {
+            open: function (list, i, opener) {
+                if (!list || !list.length) return;
+                state.list = list;
+                state.opener = opener || null;
+                show(i || 0);
+                document.documentElement.classList.add('lb-open');
+                if (box.showModal) box.showModal(); else box.setAttribute('open', '');
+                box.querySelector('.lb-close').focus();
+            }
+        };
+        return viewer;
+    }
+
+    function galleries() {
+        document.querySelectorAll('[data-gallery]').forEach(function (g) {
+            const items = GALLERIES[parseInt(g.getAttribute('data-gallery'), 10)] || [];
+            const main = g.querySelector('.gallery-main');
+            const img = main.querySelector('img');
+            const num = g.querySelector('.gallery-caption b');
+            const text = g.querySelector('.gallery-caption span');
+            const thumbs = g.querySelectorAll('.gallery-thumb');
+            let current = 0;
+
+            function select(i) {
+                if (i === current) return;
+                current = i;
+                const item = items[i];
+                img.classList.add('is-changing');
+                img.onload = function () { img.classList.remove('is-changing'); };
+                img.src = item.src;
+                img.alt = item.alt;
+                num.textContent = (i + 1) + ' / ' + items.length;
+                text.textContent = item.caption;
+                thumbs.forEach(function (t, k) {
+                    t.classList.toggle('active', k === i);
+                    if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+                });
+            }
+            thumbs.forEach(function (t) {
+                t.addEventListener('click', function () { select(parseInt(t.getAttribute('data-i'), 10)); });
+            });
+            main.addEventListener('click', function () { getViewer().open(items, current, main); });
+        });
+
+        document.querySelectorAll('[data-zoom]').forEach(function (b) {
+            const items = GALLERIES[parseInt(b.getAttribute('data-zoom'), 10)] || [];
+            b.addEventListener('click', function () { getViewer().open(items, parseInt(b.getAttribute('data-i'), 10) || 0, b); });
+        });
+    }
+
+
+    /* =====================================================
        5. BEHAVIOUR (menu, animations, filters, cookies, form)
        ===================================================== */
     function activeMenu() {
@@ -406,6 +621,18 @@
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
         if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        /* "Skip to content" link (for keyboard users) */
+        const skip = document.querySelector('.skip-link');
+        const main = document.getElementById('main');
+        if (skip && main) {
+            skip.addEventListener('click', function (e) {
+                e.preventDefault();
+                main.setAttribute('tabindex', '-1');
+                main.focus();
+                main.scrollIntoView();
+            });
+        }
 
         const menu = document.getElementById('mainMenu');
         if (menu) {
@@ -493,7 +720,8 @@
         if (option) option.selected = true;
     }
 
-    /* Contact form, sent with EmailJS. Keys live in assets/data/settings.json */
+    /* Contact form, sent with EmailJS. Keys live in assets/data/settings.json.
+       Until the keys are added, the form opens the visitor's email app with the message ready to send. */
     function contactForm() {
         const form = document.getElementById('contactForm');
         if (!form) return;
@@ -501,9 +729,8 @@
         const status = document.getElementById('formStatus');
         const button = form.querySelector('button[type="submit"]');
         const buttonText = button.querySelector('.btn-text');
-        const keysSet = s.emailjsPublicKey && s.emailjsPublicKey.indexOf('PASTE_') !== 0 &&
-            s.emailjsServiceId && s.emailjsServiceId.indexOf('PASTE_') !== 0 &&
-            s.emailjsTemplateId && s.emailjsTemplateId.indexOf('PASTE_') !== 0;
+        function keyOk(v) { return v && String(v).indexOf('PASTE_') !== 0; }
+        const keysSet = keyOk(s.emailjsPublicKey) && keyOk(s.emailjsServiceId) && keyOk(s.emailjsTemplateId);
         const phone = s.phone || '07913 174310';
         const email = s.email || 'growmate35@gmail.com';
 
@@ -515,19 +742,29 @@
                 const tag = document.createElement('script');
                 tag.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js';
                 tag.onload = resolve;
-                tag.onerror = reject;
+                tag.onerror = function () { sdkReady = null; reject(new Error('EmailJS did not load')); };
                 document.head.appendChild(tag);
             }).then(function () { window.emailjs.init({ publicKey: s.emailjsPublicKey }); });
             return sdkReady;
         }
         if (keysSet) loadSdk().catch(function () { /* tried again on submit */ });
 
-        function showStatus(msg, type) { status.textContent = msg; status.className = 'form-status ' + type; }
+        function value(id) {
+            const el = form.querySelector('#' + id);
+            return el ? String(el.value || '').trim() : '';
+        }
+        function mailtoLink() {
+            const body = 'Name: ' + value('name') + '\nEmail: ' + value('email') + '\nPhone: ' + (value('phone') || '-') +
+                '\nService: ' + value('service') + '\nBudget: ' + value('budget') + '\n\n' + value('message');
+            return 'mailto:' + email + '?subject=' + encodeURIComponent('New enquiry from ' + value('name')) + '&body=' + encodeURIComponent(body);
+        }
+        function showStatus(html, type) { status.innerHTML = html; status.className = 'form-status ' + type; }
         function loading(on) {
             button.disabled = on;
             button.classList.toggle('is-loading', on);
             if (buttonText) buttonText.textContent = on ? 'Sending...' : 'Send Message';
         }
+        const other = ' You can also call or WhatsApp us on <a href="tel:' + esc(telLink(phone)) + '">' + esc(phone) + '</a>.';
 
         form.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -541,7 +778,8 @@
                 return;
             }
             if (!keysSet) {
-                showStatus('The form is not set up yet. Please call ' + phone + ' or email ' + email + '.', 'error');
+                window.location.href = mailtoLink();
+                showStatus('<strong>Almost done!</strong> Your email app has opened with your message ready. Just press <strong>Send</strong>.' + other, 'success');
                 return;
             }
             loading(true);
@@ -551,7 +789,7 @@
                 .catch(function (err) {
                     console.error('EmailJS error:', err);
                     loading(false);
-                    showStatus('Sorry, your message could not be sent. Please call ' + phone + ' or email ' + email + '.', 'error');
+                    showStatus('Sorry, your message could not be sent right now. <a href="' + esc(mailtoLink()) + '">Send it by email instead</a>.' + other, 'error');
                 });
         });
     }
@@ -575,6 +813,7 @@
             reveal();
             counters();
             filters();
+            galleries();
             cookies();
             footerYear();
             preselectService();

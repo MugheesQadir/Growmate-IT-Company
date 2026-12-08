@@ -10,18 +10,86 @@
         "location": "United Kingdom",
         "year": "2026",
         "image": "assets/images/projects/nexura-interior.webp",
-        "mobileImage": "assets/images/projects/nexura-interior-mobile.webp",
+        "mobileImage": [
+            {
+                "src": "assets/images/projects/nexura-interior-mobile.webp",
+                "caption": "Home page"
+            }
+        ],
         "screenshots": [
-            "assets/images/projects/nexura-interior-dashboard.webp"
+            {
+                "src": "assets/images/projects/nexura-products.webp",
+                "caption": "Product catalogue with filters"
+            },
+            {
+                "src": "assets/images/projects/nexura-wishlist.webp",
+                "caption": "Wishlist"
+            },
+            {
+                "src": "assets/images/projects/nexura-cart.webp",
+                "caption": "Basket"
+            },
+            {
+                "src": "assets/images/projects/nexura-checkout.webp",
+                "caption": "Checkout with coupon and PayPal"
+            },
+            {
+                "src": "assets/images/projects/nexura-order-confirmed.webp",
+                "caption": "Order confirmed"
+            },
+            {
+                "src": "assets/images/projects/nexura-order-details.webp",
+                "caption": "Order details and tracking"
+            },
+            {
+                "src": "assets/images/projects/nexura-receipt.webp",
+                "caption": "Order receipt (PDF)"
+            },
+            {
+                "src": "assets/images/projects/nexura-interior-dashboard.webp",
+                "caption": "Admin: sales dashboard"
+            },
+            {
+                "src": "assets/images/projects/nexura-admin-orders.webp",
+                "caption": "Admin: orders"
+            },
+            {
+                "src": "assets/images/projects/nexura-admin-products.webp",
+                "caption": "Admin: products and stock"
+            },
+            {
+                "src": "assets/images/projects/nexura-admin-categories.webp",
+                "caption": "Admin: categories"
+            },
+            {
+                "src": "assets/images/projects/nexura-admin-coupons.webp",
+                "caption": "Admin: coupons"
+            },
+            {
+                "src": "assets/images/projects/nexura-admin-reviews.webp",
+                "caption": "Admin: review moderation"
+            }
         ],
         "shortText": "A full-stack e-commerce platform for a UK supplier of premium wall panels, with PayPal, card and Apple Pay checkout and a real-time admin dashboard.",
         "about": "Nexura Interiors is a UK-based online store for premium wall panels and interior materials. We designed, built and deployed the complete platform end to end: backend, frontend, database, cloud hosting and automatic deployments.",
         "challenge": "Nexura needed a real online shop that takes payments safely, handles every order from checkout to refund, and gives the owner a live view of sales, profit and stock.",
         "results": [
-            { "value": "95", "label": "Performance (mobile/desktop)" },
-            { "value": "98", "label": "Accessibility" },
-            { "value": "100", "label": "SEO & Best Practices" },
-            { "value": "~83%", "label": "Lighter pages" }
+            {
+                "value": "95",
+                "label": "Performance (mobile/desktop)"
+            },
+            {
+                "value": "98",
+                "label": "Accessibility"
+            },
+            {
+                "value": "100",
+                "label": "SEO & Best Practices"
+            },
+            {
+                "value": "~83%",
+                "label": "Lighter pages"
+            }
         ],
         "features": [
             "Product catalogue with categories, search, filters and sorting",
@@ -71,22 +139,76 @@
         "name": "Al Nasr School System",
         "featured": true,
         "type": "Web App",
-        "link": "",
+        "link": "https://alnasrschoolsystem.mughees776.workers.dev",
         "client": "Al Nasr School System",
         "industry": "Education",
         "location": "Pakistan",
         "year": "2026",
-        "image": "assets/images/projects/al-nasr-school.webp",
-        "mobileImage": "",
-        "screenshots": [],
+        "image": "assets/images/projects/alnasr-home-page.webp",
+        "mobileImage": [
+            {
+                "src": "assets/images/projects/alnasr-home-mobile.webp",
+                "caption": "Home page"
+            },
+            {
+                "src": "assets/images/projects/alnasr-principal-mobile.webp",
+                "caption": "Principal's message"
+            }
+        ],
+        "screenshots": [
+            {
+                "src": "assets/images/projects/alnasr-home-page.webp",
+                "caption": "Home page"
+            },
+            {
+                "src": "assets/images/projects/alnasr-principal.webp",
+                "caption": "Principal's message"
+            },
+            {
+                "src": "assets/images/projects/alnasr-taleem-tarbiyat.webp",
+                "caption": "School values"
+            },
+            {
+                "src": "assets/images/projects/alNasr-gallery-lifestyle.webp",
+                "caption": "Photo gallery"
+            },
+            {
+                "src": "assets/images/projects/alnasr-features-parent-choose-us.webp",
+                "caption": "Why parents choose the school"
+            },
+            {
+                "src": "assets/images/projects/alnasr-admissions.webp",
+                "caption": "Admissions in 3 steps"
+            },
+            {
+                "src": "assets/images/projects/alnasr-admission-form.webp",
+                "caption": "Admission enquiry form"
+            },
+            {
+                "src": "assets/images/projects/alnasr-location.webp",
+                "caption": "Location and directions"
+            }
+        ],
         "shortText": "A school website and complete school management system for Pre-School to Class 8: online admissions, attendance, fees, exams and parent communication.",
         "about": "Al Nasr School System teaches children from Pre-School to Class 8. We built the school's public website and a complete school management system behind it, so admissions, records, fees and parent communication all happen in one secure place.",
         "challenge": "The school needed one secure system for its daily work, connected to its website, with separate access for admins, teachers, parents and students.",
         "results": [
-            { "value": "90", "label": "Performance (mobile/desktop)" },
-            { "value": "94", "label": "Accessibility" },
-            { "value": "99", "label": "SEO & Best Practices" },
-            { "value": "~73%", "label": "Lighter pages" }
+            {
+                "value": "90",
+                "label": "Performance (mobile/desktop)"
+            },
+            {
+                "value": "94",
+                "label": "Accessibility"
+            },
+            {
+                "value": "99",
+                "label": "SEO & Best Practices"
+            },
+            {
+                "value": "~73%",
+                "label": "Lighter pages"
+            }
         ],
         "features": [
             "School website: Home, About, Academics, Admissions, Fees, Gallery and Contact",

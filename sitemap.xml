@@ -2,40 +2,40 @@
 <!-- Growmate IT Company - sitemap.xml
      Lists every page Google should show in search.
      NOT listed on purpose: thank-you.html and 404.html (they are "noindex").
+     Addresses have no ".html" because Cloudflare removes it automatically.
      When you add a new page, copy one <url> block and change the page name. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
     <!-- Main pages -->
-    <url><loc>https://www.growmate.co.uk/</loc><lastmod>2026-12-05</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/services.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/pricing.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/projects.html</loc><lastmod>2026-12-05</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/reviews.html</loc><lastmod>2026-12-05</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/about.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/careers.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/contact.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/services</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/pricing</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/projects</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/reviews</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/about</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/careers</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/contact</loc><lastmod>2026-12-09</lastmod></url>
 
     <!-- Service pages -->
-    <url><loc>https://www.growmate.co.uk/service-websites.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/service-apps.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/service-systems.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/service-booking.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/service-ads.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/service-websites</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/service-apps</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/service-systems</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/service-booking</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/service-ads</loc><lastmod>2026-12-09</lastmod></url>
 
-    <!-- Case studies: one line per project in assets/js/data/projects.js
-         (project.html?p= + the project id) -->
-    <url><loc>https://www.growmate.co.uk/project.html?p=nexura</loc><lastmod>2026-12-05</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/project.html?p=alnasr</loc><lastmod>2026-12-05</lastmod></url>
+    <!-- Case studies: one line per project (project?p= + the project id from the editor) -->
+    <url><loc>https://www.growmate.co.uk/project?p=nexura</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/project?p=alnasr</loc><lastmod>2026-12-09</lastmod></url>
 
     <!-- Help pages -->
-    <url><loc>https://www.growmate.co.uk/industries.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/process.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/faq.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/industries</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/process</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/faq</loc><lastmod>2026-12-09</lastmod></url>
 
     <!-- Legal pages -->
-    <url><loc>https://www.growmate.co.uk/privacy.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/terms.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/cookies.html</loc><lastmod>2026-12-03</lastmod></url>
-    <url><loc>https://www.growmate.co.uk/accessibility.html</loc><lastmod>2026-12-03</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/privacy</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/terms</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/cookies</loc><lastmod>2026-12-09</lastmod></url>
+    <url><loc>https://www.growmate.co.uk/accessibility</loc><lastmod>2026-12-09</lastmod></url>
 
 </urlset>

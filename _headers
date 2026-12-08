@@ -10,3 +10,10 @@
 # (CSS and JS are NOT cached long, so your changes show up straight away.)
 /assets/images/*
   Cache-Control: public, max-age=604800
+
+/favicon.ico
+  Cache-Control: public, max-age=604800
+
+# The editor is only for you: keep it out of Google
+/editor*
+  X-Robots-Tag: noindex, nofollow
